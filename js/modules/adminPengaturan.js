@@ -252,6 +252,29 @@ function renderKeamananTab({ meta, gurus, syncSession }) {
     <div class="card">
       <div class="card-header">
         <div>
+          <h3 class="card-title">Kontak Admin (Pengembang) &amp; Layanan Helpdesk</h3>
+          <p class="card-subtitle">Ditampilkan pada popup <strong>Helpdesk</strong> di halaman login. Terpisah dari <strong>Email Sekolah</strong> dan <strong>Telepon Sekolah</strong> pada tab Identitas (kop surat).</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="secAdminHelpEmail">Email Admin (Pengembang)</label>
+          <input class="input" id="secAdminHelpEmail" type="email" value="${escapeHtml(meta.adminEmail || '')}" placeholder="Contoh: pengembang@domain.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="secAdminHelpWa">WhatsApp Pengembang</label>
+          <input class="input" id="secAdminHelpWa" type="tel" value="${escapeHtml(meta.adminWa || '')}" placeholder="Contoh: 081234567890" autocomplete="tel" />
+        </div>
+      </div>
+      <p class="text-xs text-muted mt-8">Email dan WhatsApp di atas tidak mengubah identitas resmi sekolah pada kop surat maupun dokumen cetak.</p>
+      <div class="mt-12">
+        <button type="button" class="btn btn-sm" id="admBtnSaveHelpdesk">💾 Simpan Kontak Helpdesk</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
           <h3 class="card-title">Audit &amp; Reset Kata Sandi Akun Guru</h3>
           <p class="card-subtitle">${defaultPwdGurus.length ? `${defaultPwdGurus.length} akun guru masih memakai kata sandi bawaan.` : 'Seluruh akun guru sudah menggunakan kata sandi masing-masing.'}</p>
         </div>
@@ -704,6 +727,35 @@ export default {
       } catch (err) {
         toast(err.message || 'Gagal memperbarui akun Admin.', 'error', 4500);
       }
+    });
+
+    container.querySelector('#admBtnSaveHelpdesk')?.addEventListener('click', async () => {
+      const btn = container.querySelector('#admBtnSaveHelpdesk');
+      const adminEmail = container.querySelector('#secAdminHelpEmail')?.value.trim() || '';
+      const adminWa = container.querySelector('#secAdminHelpWa')?.value.trim() || '';
+      if (adminEmail && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(adminEmail)) {
+        toast('Format Email Admin (Pengembang) belum valid.', 'warn');
+        container.querySelector('#secAdminHelpEmail')?.focus();
+        return;
+      }
+      if (adminWa) {
+        const digits = adminWa.replace(/\D+/g, '');
+        if (digits.length < 8 || digits.length > 16) {
+          toast('Nomor WhatsApp Pengembang harus berisi 8–16 digit angka.', 'warn');
+          container.querySelector('#secAdminHelpWa')?.focus();
+          return;
+        }
+      }
+      if (btn) btn.disabled = true;
+      setMeta({ adminEmail, adminWa });
+      const synced = getAutoSyncState().connected ? await flushAutoSync() : null;
+      toast(
+        synced
+          ? 'Kontak Helpdesk (Email & WhatsApp Pengembang) disimpan dan disinkronkan ke database.'
+          : 'Kontak Helpdesk (Email & WhatsApp Pengembang) berhasil disimpan.',
+        'success'
+      );
+      if (btn && btn.isConnected) btn.disabled = false;
     });
 
     container.querySelectorAll('[data-sec-reset-guru]').forEach((btn) => {
