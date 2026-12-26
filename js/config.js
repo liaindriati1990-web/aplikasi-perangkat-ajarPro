@@ -1,6 +1,6 @@
 export const APP = {
   name: 'PerangkatAjar Pro',
-  version: '2.1.2',
+  version: '2.1.3',
   activeTahap: 4,
   storageKey: 'perangkatajar_pro_v1',
   // Opsional: isi dengan URL Web App Google Apps Script (/exec) hasil deploy Kode.gs
@@ -79,7 +79,7 @@ export const META_KEYS = [
   'tahunAjaran', 'kotaTtd', 'namaKepsek', 'nipKepsek', 'namaGuru', 'nipGuru',
   'logoInstansi', 'logoSekolah', 'ukuranKertas', 'orientasi',
   'aiApiKey', 'aiProvider', 'gasUrl',
-  'adminUsername', 'adminNama', 'adminPasswordSalt', 'adminPasswordHash', 'adminIsDefaultPwd'
+  'adminUsername', 'adminNama', 'adminEmail', 'adminWa', 'adminPasswordSalt', 'adminPasswordHash', 'adminIsDefaultPwd'
 ];
 
 export const DEFAULT_META = {
@@ -105,6 +105,8 @@ export const DEFAULT_META = {
   gasUrl: '',
   adminUsername: 'admin',
   adminNama: 'Administrator Sekolah',
+  adminEmail: '',
+  adminWa: '',
   adminPasswordSalt: '',
   adminPasswordHash: '',
   adminIsDefaultPwd: 'true'
