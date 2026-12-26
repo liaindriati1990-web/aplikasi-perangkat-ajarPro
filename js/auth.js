@@ -668,9 +668,6 @@ export function openPrivasiModal() {
 export function renderLoginScreen(container, { onSuccess } = {}) {
   if (!container) return;
   const meta = getMeta();
-  const activeGasUrl = getGasUrl();
-  const hasCloudDb = Boolean(activeGasUrl);
-  const demoAccounts = hasCloudDb ? [] : getDemoQuickAccounts();
   let selectedRole = 'guru'; // 'guru' | 'admin'
   const schoolName = meta.namaSekolah || 'Portal Perangkat Pembelajaran';
   const instansiName = meta.instansi || 'KURIKULUM MERDEKA · PEMBELAJARAN MENDALAM';
@@ -692,8 +689,8 @@ export function renderLoginScreen(container, { onSuccess } = {}) {
 
   container.innerHTML = `
     <div class="lp-wrapper">
-      <div class="lp-card-frame">
-        <!-- Panel Kiri: Showcase Visual Perangkat Pembelajaran Modern -->
+      <div class="lp-card-frame" data-mobile-view="landing">
+        <!-- Panel Kiri: Landing / Showcase Visual Perangkat Pembelajaran Modern -->
         <section class="lp-hero" aria-label="Informasi PerangkatAjar Pro">
           <div class="lp-hero-grid-bg" aria-hidden="true"></div>
           <div class="lp-hero-orb lp-hero-orb-1" aria-hidden="true"></div>
@@ -736,6 +733,10 @@ export function renderLoginScreen(container, { onSuccess } = {}) {
               </div>
 
               <div class="lp-hero-copy">
+                <button type="button" class="lp-mobile-enter-btn" id="btnMobileEnterApp">
+                  <span>Masuk Aplikasi</span>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
                 <h1 class="lp-hero-title">PerangkatAjar <span>Pro</span></h1>
                 <p class="lp-hero-subtitle">
                   Susun, kelola, dan cetak perangkat pembelajaran Kurikulum Merdeka berbasis
@@ -770,6 +771,10 @@ export function renderLoginScreen(container, { onSuccess } = {}) {
 
         <!-- Panel Kanan: Form Login Elegan -->
         <section class="lp-form-panel" aria-label="Formulir Masuk">
+          <button type="button" class="lp-mobile-back-btn" id="btnMobileBackLanding" aria-label="Kembali ke halaman awal">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            <span>Kembali</span>
+          </button>
           <div class="lp-form-inner">
             <div class="lp-form-header">
               <div class="lp-app-brand">
@@ -858,40 +863,13 @@ export function renderLoginScreen(container, { onSuccess } = {}) {
                 <span>Kebijakan Privasi</span>
               </button>
             </div>
-
-            ${demoAccounts.length
-      ? `
-                  <div class="lp-demo-box">
-                    <div class="lp-demo-title">Akun Demo Lokal (klik untuk isi cepat)</div>
-                    <div class="lp-demo-list">
-                      ${demoAccounts
-        .map(
-          (acc) => `
-                            <button
-                              type="button"
-                              class="lp-demo-btn"
-                              data-demo-role="${acc.roleBadge === 'Admin' ? 'admin' : 'guru'}"
-                              data-demo-user="${escapeHtml(acc.username)}"
-                              data-demo-pwd="${escapeHtml(acc.password)}"
-                            >
-                              <span class="badge ${acc.roleBadge === 'Admin' ? 'badge-info' : 'badge-ok'}">${escapeHtml(acc.roleBadge)}</span>
-                              <span class="lp-demo-cred"><strong>${escapeHtml(acc.username)}</strong> / <code>${escapeHtml(acc.password)}</code></span>
-                              <small>${escapeHtml(acc.label)}</small>
-                            </button>
-                          `
-        )
-        .join('')}
-                    </div>
-                  </div>
-                `
-      : ''
-    }
           </div>
         </section>
       </div>
     </div>
   `;
 
+  const cardFrame = container.querySelector('.lp-card-frame');
   const form = container.querySelector('#loginForm');
   const userIn = container.querySelector('#loginUsername');
   const userLabel = container.querySelector('#loginUsernameLabel');
@@ -900,6 +878,20 @@ export function renderLoginScreen(container, { onSuccess } = {}) {
   const submitBtn = container.querySelector('#btnLoginSubmit');
   const submitLabel = submitBtn?.querySelector('span');
   const eyeBtn = container.querySelector('#btnToggleLoginPwd');
+
+  const setMobileView = (view) => {
+    if (!cardFrame) return;
+    cardFrame.dataset.mobileView = view === 'login' ? 'login' : 'landing';
+    if (view === 'landing' && errBox) {
+      errBox.hidden = true;
+    }
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  };
+
+  container.querySelector('#btnMobileEnterApp')?.addEventListener('click', () => setMobileView('login'));
+  container.querySelector('#btnMobileBackLanding')?.addEventListener('click', () => setMobileView('landing'));
 
   container.querySelector('#btnLoginHelpdesk')?.addEventListener('click', () => openHelpdeskModal());
   container.querySelector('#btnLoginRegulasi')?.addEventListener('click', () => openRegulasiModal());
@@ -946,16 +938,6 @@ export function renderLoginScreen(container, { onSuccess } = {}) {
     });
   });
 
-  container.querySelectorAll('[data-demo-user]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      applyRoleUi(btn.dataset.demoRole || 'guru');
-      userIn.value = btn.dataset.demoUser || '';
-      pwdIn.value = btn.dataset.demoPwd || '';
-      errBox.hidden = true;
-      submitBtn?.focus();
-    });
-  });
-
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     errBox.hidden = true;
@@ -985,5 +967,11 @@ export function renderLoginScreen(container, { onSuccess } = {}) {
     }
   });
 
-  queueMicrotask(() => userIn?.focus());
+  const isDesktop =
+    typeof window === 'undefined' ||
+    !window.matchMedia ||
+    !window.matchMedia('(max-width: 900px)').matches;
+  if (isDesktop) {
+    queueMicrotask(() => userIn?.focus());
+  }
 }
