@@ -1,5 +1,5 @@
 /* Service Worker — PerangkatAjar Pro (100% Offline-First PWA) */
-const CACHE_VERSION = 'perangkatajar-pro-v2.1.1';
+const CACHE_VERSION = 'perangkatajar-pro-v2.1.2';
 
 const APP_SHELL_ASSETS = [
   './',
