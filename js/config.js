@@ -1,6 +1,6 @@
 export const APP = {
   name: 'PerangkatAjar Pro',
-  version: '2.1.1',
+  version: '2.1.2',
   activeTahap: 4,
   storageKey: 'perangkatajar_pro_v1',
   // Opsional: isi dengan URL Web App Google Apps Script (/exec) hasil deploy Kode.gs
