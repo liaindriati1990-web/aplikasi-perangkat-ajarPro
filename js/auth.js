@@ -363,12 +363,12 @@ export function openHelpdeskModal() {
   const meta = getMeta() || {};
   const adminName = String(meta.adminNama || '').trim() || 'Administrator Sekolah';
   const schoolName = String(meta.namaSekolah || '').trim() || 'Satuan Pendidikan';
-  const rawPhone = String(meta.telepon || '').trim();
+  const rawPhone = String(meta.adminWa || '').trim();
   const waDigits = normalizeWaNumber(rawPhone);
   const waText = encodeURIComponent(`Halo ${adminName} (${schoolName}), saya membutuhkan bantuan terkait akun ${APP.name}.`);
   const waHref = waDigits ? `https://wa.me/${waDigits}?text=${waText}` : '';
 
-  const rawEmail = String(meta.email || '').trim();
+  const rawEmail = String(meta.adminEmail || '').trim();
   const validEmail = isValidEmailFormat(rawEmail);
   const mailSubject = encodeURIComponent(`Bantuan Akun ${APP.name} - ${schoolName}`);
   const mailHref = validEmail ? `mailto:${escapeHtml(rawEmail)}?subject=${mailSubject}` : '';
@@ -377,7 +377,7 @@ export function openHelpdeskModal() {
     className: 'lp-modal-wrap',
     html: `
       <div class="lp-modal-lead">
-        Hubungi <strong>Administrator Sekolah</strong> apabila Anda mengalami kendala akses akun, pengaturan penugasan mata pelajaran, atau sinkronisasi perangkat pembelajaran.
+        Hubungi <strong>Admin / Pengembang</strong> apabila Anda mengalami kendala akses akun, pengaturan penugasan mata pelajaran, atau sinkronisasi perangkat pembelajaran.
       </div>
 
       <div class="lp-modal-sec-title">Kontak Layanan Helpdesk</div>
@@ -387,7 +387,7 @@ export function openHelpdeskModal() {
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16a4 4 0 0 1 7 0"/></svg>
           </div>
           <div class="lp-contact-body">
-            <span class="lp-contact-label">Kontak Admin</span>
+            <span class="lp-contact-label">Admin / Pengembang</span>
             <strong class="lp-contact-val">${escapeHtml(adminName)}</strong>
             <small class="lp-contact-sub">${escapeHtml(schoolName)}</small>
           </div>
@@ -398,11 +398,11 @@ export function openHelpdeskModal() {
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </div>
           <div class="lp-contact-body">
-            <span class="lp-contact-label">WhatsApp / Telepon</span>
+            <span class="lp-contact-label">WhatsApp Pengembang</span>
             <strong class="lp-contact-val">${rawPhone ? escapeHtml(rawPhone) : 'Belum diatur Admin'}</strong>
             ${waHref
         ? `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="lp-contact-action is-wa">Chat WhatsApp →</a>`
-        : `<small class="lp-contact-sub">Diatur melalui menu Pengaturan → Identitas</small>`
+        : `<small class="lp-contact-sub">Diatur di Pengaturan → Keamanan Akun</small>`
       }
           </div>
         </div>
@@ -412,11 +412,11 @@ export function openHelpdeskModal() {
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           </div>
           <div class="lp-contact-body">
-            <span class="lp-contact-label">Email Resmi</span>
+            <span class="lp-contact-label">Email Admin (Pengembang)</span>
             <strong class="lp-contact-val">${rawEmail ? escapeHtml(rawEmail) : 'Belum diatur Admin'}</strong>
             ${mailHref
         ? `<a href="${mailHref}" class="lp-contact-action is-mail">Kirim Email →</a>`
-        : `<small class="lp-contact-sub">Diatur melalui menu Pengaturan → Identitas</small>`
+        : `<small class="lp-contact-sub">Diatur di Pengaturan → Keamanan Akun</small>`
       }
           </div>
         </div>
