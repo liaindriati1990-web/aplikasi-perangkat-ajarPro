@@ -3449,24 +3449,68 @@ html[data-theme-mode='dark'] .lp-reg-badge.is-new {
   line-height: 1.5;
 }
 
+/* Tombol khusus mobile (disembunyikan di laptop/desktop) */
+.lp-mobile-enter-btn,
+.lp-mobile-back-btn {
+  display: none;
+}
+
+@keyframes lpMobileFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 900px) {
   .lp-wrapper {
-    padding: 14px 12px;
-    align-items: flex-start;
+    padding: 0;
+    align-items: stretch;
   }
 
   .lp-card-frame {
     grid-template-columns: minmax(0, 1fr);
-    min-height: auto;
-    border-radius: 18px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
   }
 
-  .lp-hero {
-    padding: 20px 18px 18px;
+  /* Mode HP: Halaman 1 = Landing (Hero), Halaman 2 = Login (Form) */
+  .lp-card-frame[data-mobile-view='landing'] .lp-form-panel {
+    display: none;
+  }
+
+  .lp-card-frame[data-mobile-view='landing'] .lp-hero {
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 22px 20px 20px;
+    animation: lpMobileFade 0.24s ease both;
+  }
+
+  .lp-card-frame[data-mobile-view='login'] .lp-hero {
+    display: none;
+  }
+
+  .lp-card-frame[data-mobile-view='login'] .lp-form-panel {
+    display: flex;
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 70px 22px 30px;
+    align-items: center;
+    animation: lpMobileFade 0.24s ease both;
   }
 
   .lp-hero-inner {
-    gap: 14px;
+    gap: 16px;
+    justify-content: space-between;
   }
 
   .lp-year-pill-top {
@@ -3478,46 +3522,102 @@ html[data-theme-mode='dark'] .lp-reg-badge.is-new {
   }
 
   .lp-visual-frame {
-    max-height: 195px;
-    border-radius: 14px;
+    max-height: 220px;
+    border-radius: 16px;
     animation: none;
   }
 
   .lp-float-badge-tr {
     top: 8px;
     right: 8px;
-    font-size: 10px;
-    padding: 4px 9px;
+    font-size: 10.5px;
+    padding: 4px 10px;
   }
 
   .lp-float-badge-bl {
     bottom: 8px;
     left: 8px;
-    font-size: 10px;
-    padding: 4px 9px;
+    font-size: 10.5px;
+    padding: 4px 10px;
+  }
+
+  .lp-mobile-enter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 300px;
+    margin: 4px auto 16px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+    color: #0f3a8f;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(2, 6, 23, 0.32), 0 0 0 3px rgba(255, 255, 255, 0.14);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .lp-mobile-enter-btn:hover,
+  .lp-mobile-enter-btn:active {
+    transform: translateY(-1px) scale(0.99);
+    box-shadow: 0 15px 32px rgba(2, 6, 23, 0.38), 0 0 0 4px rgba(125, 211, 252, 0.25);
+  }
+
+  .lp-mobile-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 5;
+    padding: 7px 13px 7px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-alt);
+    color: var(--heading);
+    font-size: 12.8px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+
+  .lp-mobile-back-btn:hover,
+  .lp-mobile-back-btn:active {
+    background: var(--primary-50);
+    border-color: var(--primary-200);
+    color: var(--primary);
   }
 
   .lp-hero-title {
-    font-size: 24px;
-    margin-bottom: 4px;
+    font-size: 27px;
+    margin-bottom: 6px;
   }
 
   .lp-hero-subtitle {
-    font-size: 12.5px;
+    font-size: 13px;
     margin-bottom: 0;
   }
 
   .lp-mini-chips {
-    display: none;
+    gap: 6px;
+  }
+
+  .lp-mini-chip {
+    padding: 7px 6px;
+    font-size: 10.6px;
+    gap: 4px;
   }
 
   .lp-hero-footer {
-    padding-top: 10px;
+    padding-top: 12px;
     font-size: 11px;
-  }
-
-  .lp-form-panel {
-    padding: 26px 22px 28px;
   }
 }
 
