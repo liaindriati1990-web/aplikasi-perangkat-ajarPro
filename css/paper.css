@@ -1,0 +1,594 @@
+.preview-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.preview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.preview-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 20px 16px 36px;
+  display: block;
+}
+
+.preview-scale-wrap {
+  width: max-content;
+  margin: 0 auto;
+}
+
+.preview-scale-wrap > .paper {
+  transform-origin: top left;
+  transition: transform 0.12s ease;
+}
+
+.preview-empty {
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  max-width: 420px;
+  margin: 40px auto;
+  text-align: center;
+  color: var(--muted);
+}
+
+.preview-empty h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+/* Kertas Dokumen Resmi */
+.paper {
+  --paper-w: 210mm;
+  --paper-h: 297mm;
+  width: var(--paper-w);
+  min-height: var(--paper-h);
+  padding: 16mm 16mm 18mm;
+  background: #ffffff;
+  color: #111111;
+  font-family: 'Times New Roman', Times, Georgia, serif;
+  font-size: 11pt;
+  line-height: 1.4;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.18);
+  border-radius: 2px;
+}
+
+.paper p,
+.paper li,
+.paper td,
+.paper th {
+  font-family: 'Times New Roman', Times, Georgia, serif;
+}
+
+.paper h1,
+.paper h2,
+.paper h3,
+.paper h4 {
+  color: #111111;
+}
+
+.paper a {
+  color: #1e3a8a;
+}
+
+/* Kop Surat 3 Kolom */
+.kop-surat {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 72px;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 3px double #111111;
+  margin-bottom: 12px;
+}
+
+.kop-logo {
+  width: 66px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kop-logo img {
+  max-width: 66px;
+  max-height: 66px;
+  object-fit: contain;
+}
+
+.kop-text {
+  text-align: center;
+  line-height: 1.25;
+}
+
+.kop-instansi {
+  font-size: 11.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.kop-sekolah {
+  font-size: 14pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 2px 0;
+}
+
+.kop-detail {
+  font-size: 9pt;
+}
+
+.doc-title {
+  text-align: center;
+  margin: 10px 0 12px;
+}
+
+.doc-title h2 {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 12.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #111111;
+  margin: 0;
+}
+
+.doc-title p {
+  font-size: 10.5pt;
+  margin: 2px 0 0;
+}
+
+.doc-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 10.5pt;
+}
+
+.doc-meta-table td {
+  padding: 2px 4px;
+  vertical-align: top;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 12px;
+  font-size: 9.8pt;
+}
+
+.doc-table th,
+.doc-table td {
+  border: 1px solid #111111;
+  padding: 5px 6px;
+  vertical-align: top;
+}
+
+.doc-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-table .num {
+  text-align: center;
+}
+
+.doc-table tfoot td {
+  font-weight: 700;
+  background: #f8fafc;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Matriks Cetak PROMES & KKTP */
+.doc-table.promes-print {
+  font-size: 8.2pt;
+  table-layout: fixed;
+}
+
+.doc-table.promes-print th,
+.doc-table.promes-print td {
+  padding: 3px 2px;
+  word-wrap: break-word;
+}
+
+.doc-table.promes-print .wk-off-print {
+  background: #e2e8f0 !important;
+  color: #64748b;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-table.promes-print .wk-filled-print {
+  background: #dbeafe !important;
+  font-weight: 700;
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-table.promes-print .row-keg-print {
+  background: #f8fafc !important;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-kktp-block {
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin-bottom: 12px;
+}
+
+.doc-table.doc-table-compact {
+  font-size: 8.8pt;
+}
+
+.doc-table.doc-table-compact th,
+.doc-table.doc-table-compact td {
+  padding: 3.5px 5px;
+}
+
+.doc-check-box {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #111;
+  margin-right: 2px;
+  vertical-align: middle;
+}
+
+/* Tahap 3: RPM, LKPD, Soal */
+.doc-stimulus-box {
+  border: 1px solid #111111;
+  background: #f8fafc;
+  padding: 7px 9px;
+  font-size: 9.8pt;
+  margin-bottom: 8px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-stimulus-fig {
+  margin: 0 0 6px;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.doc-stimulus-fig img {
+  max-width: 112mm;
+  max-height: 62mm;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  padding: 2px;
+}
+
+.doc-stimulus-fig figcaption {
+  font-size: 8.8pt;
+  font-style: italic;
+  color: #334155;
+  margin-top: 3px;
+}
+
+.paper .rtl-arab {
+  font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', 'Times New Roman', serif;
+  font-size: 14.5pt;
+  line-height: 1.85;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.paper .rtl-arab-block {
+  display: block;
+  font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', 'Times New Roman', serif;
+  font-size: 15.5pt;
+  line-height: 1.95;
+  text-align: right;
+  direction: rtl;
+  margin: 4px 0;
+}
+
+.doc-lkpd-task {
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin-bottom: 10px;
+}
+
+.doc-answer-space {
+  border: 1px dashed #64748b;
+  min-height: 54px;
+  padding: 4px;
+  margin-top: 4px;
+}
+
+.doc-soal-item {
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin-bottom: 10px;
+  font-size: 10pt;
+}
+
+.doc-opsi-list {
+  margin: 4px 0 0 20px;
+  padding: 0;
+}
+
+.doc-opsi-list li {
+  margin-bottom: 2px;
+}
+
+.doc-opsi-check {
+  margin: 4px 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.doc-section-title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 11pt;
+  font-weight: 700;
+  margin: 12px 0 6px;
+  color: #111111;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.doc-rekap-box {
+  border: 1px solid #111111;
+  padding: 8px 10px;
+  margin: 8px 0 12px;
+  font-size: 10.5pt;
+}
+
+.doc-rekap-box table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.doc-rekap-box td {
+  padding: 2px 4px;
+}
+
+/* Blok Tanda Tangan */
+.ttd-block {
+  page-break-inside: avoid;
+  break-inside: avoid;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 0 6mm;
+  margin-top: 22px;
+  font-size: 10.5pt;
+}
+
+.ttd-col {
+  flex: 0 1 auto;
+  width: max-content;
+  max-width: 48%;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.ttd-space {
+  height: 54px;
+}
+
+.ttd-name {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Bundel Supervisi Lengkap (Sampul, Pengesahan, Pemisah Halaman) */
+.supervisi-page + .supervisi-page {
+  margin-top: 22mm;
+  padding-top: 14mm;
+  border-top: 2px dashed #94a3b8;
+  page-break-before: always;
+  break-before: page;
+}
+
+.cover-frame {
+  border: 4px double #1e3a8a;
+  padding: 18mm 14mm;
+  min-height: calc(var(--paper-h) - 48mm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.cover-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+.cover-logos img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.cover-badge {
+  display: inline-block;
+  border: 1.5px solid #1e3a8a;
+  padding: 4px 14px;
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1e3a8a;
+  margin-bottom: 10px;
+}
+
+.cover-main-title {
+  font-size: 18pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  margin: 4px 0 6px;
+}
+
+.cover-sub-title {
+  font-size: 12pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #1e293b;
+}
+
+.cover-mapel-box {
+  border-top: 2px solid #111111;
+  border-bottom: 2px solid #111111;
+  padding: 10px 18px;
+  margin: 16px 0;
+  width: 88%;
+}
+
+.cover-mapel-name {
+  font-size: 15pt;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.cover-identity-box {
+  border: 1px solid #111111;
+  padding: 10px 16px;
+  width: 78%;
+  text-align: left;
+  font-size: 11pt;
+}
+
+.cover-identity-box table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cover-identity-box td {
+  padding: 3px 4px;
+}
+
+.cover-footer {
+  font-size: 12pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.ttd-pengawas {
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin-top: 18px;
+  text-align: center;
+  font-size: 10.5pt;
+}
+
+/* Aturan Cetak PDF */
+@media print {
+  .supervisi-page + .supervisi-page {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+  html,
+  body {
+    height: auto !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .app > :not(.preview-pane),
+  .preview-toolbar,
+  .modal-backdrop,
+  .toast-root {
+    display: none !important;
+  }
+
+  .app {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .preview-pane {
+    display: block !important;
+    position: static !important;
+    background: #ffffff !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  .preview-scroll {
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .preview-scale-wrap {
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .paper {
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .preview-empty {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .ttd-block {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
